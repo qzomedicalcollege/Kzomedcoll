@@ -1,0 +1,19 @@
+{
+  "name": "kyzylorda-medical-college-platform",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.3",
+    "@supabase/supabase-js": "2.107.0",
+    "@tailwindcss/vite": "4.3.0",
+    "astro": "6.4.3",
+    "tailwindcss": "4.3.0"
+  },
+  "devDependencies": {}
+}
