@@ -1,0 +1,26 @@
+---
+import { getCopy, languages, langLabels, withBase } from '../data/i18n';
+import { contacts } from '../data/college';
+const { lang = 'ru' } = Astro.props;
+const copy = getCopy(lang);
+---
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <div class="logo"><div class="logo-mark">{copy.shortName}</div><span>{copy.name}</span></div>
+      <p class="lead">{copy.heroText}</p>
+      <p class="lead">© {new Date().getFullYear()} {copy.name}</p>
+    </div>
+    <div>
+      <b>{copy.contacts}</b>
+      <p>{contacts.addressRu}</p>
+      <p>{contacts.phone}</p>
+      <p>{contacts.email}</p>
+    </div>
+    <div>
+      <b>RU / KZ / EN</b>
+      {languages.map((l) => <p><a href={withBase(`${l}/`)}>{langLabels[l]}</a></p>)}
+      <p><a href={contacts.officialSite} target="_blank" rel="noreferrer">kzmedicalcollege.kz</a></p>
+    </div>
+  </div>
+</footer>

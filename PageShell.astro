@@ -1,0 +1,24 @@
+---
+import SpecialtyGrid from './SpecialtyGrid.astro';
+import NewsGrid from './NewsGrid.astro';
+import Gallery from './Gallery.astro';
+import ApplicationForm from './ApplicationForm.astro';
+import ContactForm from './ContactForm.astro';
+import { documents, sections, contacts } from '../data/college';
+const { lang = 'ru', section = 'about', title = 'Раздел' } = Astro.props;
+const is = (key: string) => section === key;
+---
+<section class="page-hero container">
+  <p class="eyebrow">Kyzylorda Medical Higher College</p>
+  <h1>{title}</h1>
+  <p class="lead">Раздел цифровой платформы колледжа. Контент подготовлен для русского, казахского и английского языков и легко расширяется через данные проекта.</p>
+</section>
+<section class="section container">
+  {is('specialties') && <SpecialtyGrid lang={lang} />}
+  {is('news') && <NewsGrid lang={lang} />}
+  {is('gallery') && <Gallery />}
+  {is('admissions') && <><div class="grid-auto"><div class="card"><h3>Документы</h3><p>Заявление, оригинал документа об образовании, фото 3×4, медицинская справка 075-У, удостоверение личности, ЭЦП.</p></div><div class="card"><h3>Приём</h3><p>Структура готова для сроков приёма, государственного заказа, стоимости и инструкции eGov.</p></div><div class="card"><h3>Гранты</h3><p>Блок для государственного образовательного заказа и конкурсной информации.</p></div></div><div style="margin-top:1rem"><ApplicationForm lang={lang} /></div></>}
+  {is('contacts') && <><div class="grid-auto"><div class="card"><b>Адрес</b><p>{contacts.addressRu}</p></div><div class="card"><b>Телефон</b><p>{contacts.phone}</p></div><div class="card"><b>Email</b><p>{contacts.email}</p></div></div><div style="margin-top:1rem"><ContactForm /></div></>}
+  {is('documents') && <div class="grid-auto">{documents.map((doc) => <div class="card"><span class="badge">{doc.category}</span><h3>{doc.titleRu}</h3><p>{doc.date}</p><a class="btn btn-secondary" href={doc.url}>Скачать / открыть</a></div>)}</div>}
+  {!(is('specialties') || is('news') || is('gallery') || is('admissions') || is('contacts') || is('documents')) && <div class="grid-auto">{sections.map((item) => <div class="card"><span class="badge">{item.slug}</span><h3>{item[lang] ?? item.ru}</h3><p>{item.descRu}</p></div>)}</div>}
+</section>

@@ -1,0 +1,16 @@
+<section class="page-hero container">
+  <p class="eyebrow">Protected workspace</p>
+  <h1>Панель управления</h1>
+  <p class="lead">Безопасная заготовка админки. В демо-режиме показывает заявки из localStorage. Для продакшена подключите Supabase Auth и RLS.</p>
+</section>
+<section class="section container">
+  <div class="card">
+    <h2>Демо-заявки</h2>
+    <div id="admin-applications"></div>
+  </div>
+</section>
+<script>
+  const root = document.getElementById('admin-applications');
+  const apps = JSON.parse(localStorage.getItem('kmhc_applications') || '[]');
+  root.innerHTML = apps.length ? `<table class="table"><thead><tr><th>ФИО</th><th>Телефон</th><th>Специальность</th><th>Статус</th></tr></thead><tbody>${apps.map((a) => `<tr><td>${a.full_name || ''}</td><td>${a.phone || ''}</td><td>${a.specialty || ''}</td><td>${a.status || 'new'}</td></tr>`).join('')}</tbody></table>` : '<p class="lead">Пока нет демо-заявок. Отправьте заявку через страницу “Абитуриентам”.</p>';
+</script>

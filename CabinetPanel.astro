@@ -1,0 +1,13 @@
+<section class="page-hero container">
+  <p class="eyebrow">Applicant cabinet</p>
+  <h1>Кабинет абитуриента</h1>
+  <p class="lead">Демо-кабинет показывает локально сохранённые заявки. После подключения Supabase можно добавить вход по email и проверку статуса.</p>
+</section>
+<section class="section container">
+  <div class="grid-auto" id="cabinet-list"></div>
+</section>
+<script>
+  const list = document.getElementById('cabinet-list');
+  const apps = JSON.parse(localStorage.getItem('kmhc_applications') || '[]');
+  list.innerHTML = apps.length ? apps.map((a) => `<div class="card"><span class="badge">${a.status || 'new'}</span><h3>${a.full_name || 'Заявка'}</h3><p>${a.phone || ''}</p><p>${a.specialty || ''}</p></div>`).join('') : '<div class="card"><p class="lead">Заявок пока нет.</p></div>';
+</script>

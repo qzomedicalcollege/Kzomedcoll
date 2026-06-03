@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageShell from '../../../components/PageShell.astro';
+import { languages, getCopy } from '../../../data/i18n';
+import { sections } from '../../../data/college';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) => sections.map((section) => ({
+    params: { lang, section: section.slug },
+    props: { title: section[lang] ?? section.ru }
+  })));
+}
+const { lang, section } = Astro.params;
+const { title } = Astro.props;
+const copy = getCopy(lang || 'ru');
+---
+<BaseLayout lang={lang} title={title ?? copy.name}>
+  <PageShell lang={lang} section={section} title={title} />
+</BaseLayout>

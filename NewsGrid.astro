@@ -1,0 +1,15 @@
+---
+import { newsItems } from '../data/college';
+import { withBase } from '../data/i18n';
+const { lang = 'ru', limit } = Astro.props;
+const items = limit ? newsItems.slice(0, limit) : newsItems;
+---
+<div class="grid-auto">
+  {items.map((item) => (
+    <a class="card reveal" href={withBase(`${lang}/news/${item.slug}/`)}>
+      <span class="badge">{item.date} · {item.category}</span>
+      <h3>{item[lang] ?? item.ru}</h3>
+      <p class="lead">{item.excerptRu}</p>
+    </a>
+  ))}
+</div>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { languages } from '../../../data/i18n';
+import { newsItems } from '../../../data/college';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) => newsItems.map((item) => ({ params: { lang, slug: item.slug }, props: { item } })));
+}
+const { lang } = Astro.params;
+const { item } = Astro.props;
+---
+<BaseLayout lang={lang} title={item[lang] ?? item.ru}>
+  <section class="page-hero container">
+    <p class="eyebrow">{item.date} · {item.category}</p>
+    <h1>{item[lang] ?? item.ru}</h1>
+    <p class="lead">{item.excerptRu}</p>
+  </section>
+  <section class="section container">
+    <article class="card">
+      <p class="lead">Здесь будет полный текст новости, фотогалерея, связанные материалы и SEO-описание. Контент можно хранить в Markdown или в Supabase CMS.</p>
+    </article>
+  </section>
+</BaseLayout>

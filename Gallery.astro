@@ -1,0 +1,22 @@
+---
+import { gallery } from '../data/college';
+---
+<div class="grid-auto">
+  {gallery.map((item) => (
+    <button class="card gallery-card reveal" type="button" data-modal-open={item.titleRu}>
+      <img src={item.image} alt={item.titleRu} loading="lazy" />
+      <span class="badge" style="margin-top:1rem">{item.category}</span>
+      <h3>{item.titleRu}</h3>
+    </button>
+  ))}
+</div>
+{gallery.map((item) => (
+  <div class="modal" data-modal={item.titleRu}>
+    <div class="modal-content glass">
+      <button class="btn btn-secondary" data-modal-close type="button">Закрыть</button>
+      <img src={item.image} alt={item.titleRu} style="border-radius:1.3rem;margin-top:1rem" />
+      <h2>{item.titleRu}</h2>
+      <p class="lead">Замените это изображение на реальную фотографию колледжа в папке public/images.</p>
+    </div>
+  </div>
+))}

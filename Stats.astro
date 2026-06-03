@@ -1,0 +1,9 @@
+---
+import { stats } from '../data/college';
+const { lang = 'ru' } = Astro.props;
+---
+<section class="section container">
+  <div class="stats">
+    {stats.map((stat) => <div class="stat card reveal"><b data-count={stat.value}>{stat.value}</b><span>{stat[lang] ?? stat.ru}</span></div>)}
+  </div>
+</section>

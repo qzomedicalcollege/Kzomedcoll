@@ -1,0 +1,25 @@
+---
+import { getCopy, languages, langLabels, withBase } from '../data/i18n';
+const { lang = 'ru' } = Astro.props;
+const copy = getCopy(lang);
+const nav = Object.entries(copy.nav);
+---
+<header class="header container">
+  <div class="navbar glass">
+    <a class="logo" href={withBase(`${lang}/`)} aria-label={copy.name}>
+      <div class="logo-mark">{copy.shortName}</div>
+      <span>{copy.name}</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      {nav.map(([key, label]) => <a class="nav-link" href={withBase(`${lang}/${key}/`)}>{label}</a>)}
+    </nav>
+    <div class="lang-switch">
+      {languages.map((l) => <a class={l === lang ? 'active' : ''} href={withBase(`${l}/`)}>{l.toUpperCase()}</a>)}
+    </div>
+    <button class="menu-btn" data-menu aria-label="Open menu">☰</button>
+  </div>
+  <div class="mobile-panel glass" data-mobile>
+    {nav.map(([key, label]) => <a href={withBase(`${lang}/${key}/`)}>{label}</a>)}
+    {languages.map((l) => <a href={withBase(`${l}/`)}>{langLabels[l]}</a>)}
+  </div>
+</header>
